@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var isFollowing = false
+    @State private var followers = 250
+
     var body: some View {
         VStack(spacing: 20) {
             Image("profile")
@@ -31,40 +34,24 @@ struct ContentView: View {
             Text("iOS Developer")
                 .font(.subheadline)
                 .foregroundColor(.gray)
-            Divider()
-                .frame(height: 2)
-                .background(Color.blue)
-            
-            HStack(spacing: 40) {
-                VStack {
-                        Text("Posts")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                        Text("120")
-                            .font(.headline)
-                    }
-                    
-                    Divider()
-                        .frame(height: 30)
-                    
-                    VStack {
-                        Text("Followers")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                        Text("250")
-                            .font(.headline)
-                    }
-                    
-                    Divider()
-                        .frame(height: 30)
-                    
-                    VStack {
-                        Text("Following")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                        Text("180")
-                            .font(.headline)
-                    }
+
+            Text("Followers: \(followers)")
+                .font(.headline)
+
+            Button(action: {
+                if isFollowing {
+                    followers -= 1
+                } else {
+                    followers += 1
+                }
+                isFollowing.toggle()
+            }) {
+                Text(isFollowing ? "Unfollow" : "Follow")
+                    .foregroundColor(.white)
+                    .padding()
+                    .frame(width: 120)
+                    .background(isFollowing ? Color.red : Color.green)
+                    .cornerRadius(10)
             }
         }
         .padding()
