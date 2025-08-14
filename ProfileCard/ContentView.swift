@@ -7,68 +7,54 @@
 
 import SwiftUI
 
+struct Friend: Identifiable, Hashable {
+    var id: UUID = UUID()
+    var name: String
+    var isOnline: Bool
+}
+
 struct ContentView: View {
+    @State private var friends: [Friend] = [
+        .init(name: "Anna", isOnline: true),
+        .init(name: "Bob", isOnline: false),
+        .init(name: "Charlie", isOnline: true),
+    ]
     var body: some View {
-        VStack(spacing: 20) {
-            Image("profile")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 400, height: 200)
-                .clipShape(Circle())
-                .shadow(radius: 20)
-
-            Text("Tuan Nguyen")
-                .font(.system(size: 32))
-                .fontWeight(.bold)
-                .foregroundColor(
-                    Color(red: 0x80/255, green: 0x00/255, blue: 0xFF/255)
-                )
-
-            Divider()
-                .frame(width: 200, height: 2)
-                .background(Color.blue)
-
-            Text("iOS Developer")
-                .font(.subheadline)
-                .foregroundColor(.gray)
-            Divider()
-                .frame(height: 2)
-                .background(Color.blue)
-            
-            HStack(spacing: 40) {
-                VStack {
-                        Text("Posts")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                        Text("120")
-                            .font(.headline)
+        NavigationStack {
+            List {
+                ForEach(friends) {
+                    friend in
+                    NavigationLink(value: friend) {
+                        HStack {
+                            Circle()
+                                .frame(width: 10, height: 10)
+                                .foregroundColor(
+                                    friend.isOnline ? .green : .gray
+                                )
+                            Text(friend.name)
+                            Spacer()
+                            if friend.isOnline {
+                                Text(" online")
+                                    .font(.caption)
+                                    .foregroundStyle(.green)
+                            }
+                        }
                     }
-                    
-                    Divider()
-                        .frame(height: 30)
-                    
-                    VStack {
-                        Text("Followers")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                        Text("250")
-                            .font(.headline)
-                    }
-                    
-                    Divider()
-                        .frame(height: 30)
-                    
-                    VStack {
-                        Text("Following")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                        Text("180")
-                            .font(.headline)
-                    }
+                }
+                .onDelete(perform: delete)
+                .onMove(perform: move)
+
             }
         }
-        .padding()
     }
+
+    private func delete(at offsets: IndexSet) {
+        friends.remove(atOffsets: offsets)
+    }
+    private func move(from source: IndexSet, to destination: Int) {
+        friends.move(fromOffsets: source, toOffset: destination)
+    }
+
 }
 
 #Preview {
